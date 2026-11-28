@@ -10,37 +10,23 @@ enterBtn.addEventListener("click", function() {
 });
 
 const cards = document.querySelectorAll(".experienceCard");
-const extraCards = document.querySelectorAll(".extraCard");
-
-const cardObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, {
-    threshold: 0.5
-});
-
 cards.forEach(function(card) {
-    cardObserver.observe(card);
-});
+    card.addEventListener("mousemove", function(event) {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (centerY - y) / 30;
+        const rotateY = (x - centerX) / 30;
 
-const extraTriggers = document.querySelectorAll(".extra-trigger");
-const extraObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-            const extraCard = entry.target.nextElementSibling;
-            extraCard.classList.add("extra-visible");
-            extraObserver.unobserve(entry.target);
-        }
+        card.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
-}, {
-    threshold: 0.5
-});
 
-extraTriggers.forEach(function(trigger) {
-    extraObserver.observe(trigger);
+    card.addEventListener("mouseleave", function() {
+        card.style.transform =
+            "translateY(0) rotateX(0deg) rotateY(0deg)";
+    });
 });
 
 
@@ -106,3 +92,9 @@ moodInteraction.addEventListener("mouseenter", function() {
     currentMood = randomIndex;
     moodResult.textContent = moods[randomIndex];
 });
+
+const nextChapter = document.getElementById("nextChapter");
+nextChapter.addEventListener("click", () => {
+    window.location.href = "index4.html";
+});
+

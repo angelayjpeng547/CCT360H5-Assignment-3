@@ -113,10 +113,5 @@ door.addEventListener("click", () => {
 
 const nextChapter = document.getElementById("nextChapter");
 nextChapter.addEventListener("click", () => {
-
     window.location.href = "index2.html";
 });
-
-// Think about other interactions. Don't change your ideas. Just think what other interactions 
-// other than buttons can you add. 
-
