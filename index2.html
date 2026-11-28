@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expressive Interfaces</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+    <section class="chapter active" id="chapter1">
+        <h1>Paris - The Romantic Dream</h1>
+        <div class="parallaxscene" id="paris-scene">
+            <div class="layer sky" data-speed="0.2"></div>
+            <div class="layer streetlights" data-speed="0.35"></div>
+            <div class="layer buildings" data-speed="0.4"></div>
+            <div class="layer foreground" data-speed="0.75"></div>
+
+
+            <div class="paris">
+                <h2>Welcome to Paris</h2>
+                <p>
+                    Paris is the capital of France. It is known
+                    for its art, fashion, gastronomy and culture.
+                    Paris has over 165 canals spanning more than
+                    35 kilometers.
+                </p>
+
+                <p>
+                    Paris is painted in pink skies, where every
+                    moment feels magical and every street tells
+                    a story.
+                </p>
+
+                <button id="enterParis">
+                    Enter the romance dream
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="chapter" id="chapter2">
+        <div class="parisInteraction" id="experience">
+            <h1>Discover the Little Things</h1>
+            <p>
+                Sometimes, the most beautiful memories in Paris
+                are hidden in unexpected places.
+            </p>
+
+            <div class="letterContainer">
+                <div class="parallaxscene letterScene">
+                    <p>There is a letter in the middle. Hover it to reveal who the letter is from.</p>
+                    <div class="envelope" id="envelope">
+                    <div class="letter">
+                        <h2>Dear Dreamer,</h2>
+                        <p>
+                            Paris is a beautiful city to explore
+                            romance. Somewhere, there is a moment
+                            waiting just for you. Don't rush.
+                            Enjoy your dream.
+                        </p>
+                        <p>Best regards,</p>
+                        <p>Angela</p>
+                    </div>
+                </div>
+
+                <div class="floatingheart firstHeart"
+                data-message="Love is a heart hidden in the smallest moments.">
+                ♥
+            </div>
+
+            <div class="floatingheart secondHeart"
+                data-message="Some places such as Paris feel like a beautiful and romantic memory.">
+                ♥
+            </div>
+
+            <div class="floatingheart thirdHeart"
+                data-message="Hover the letter from the envelop to reveal who wrote this letter">
+                ♥
+            </div>
+            
+            <div class="heartMessage" id="heartMessage">
+                    Hover one of the three floating hearts
+                    to discover a romantic memory.
+                </div>
+
+                </div>
+            </div>
+                
+
+            <div class="flower parallaxscene">
+                <h2>A Flower for Your Dreams</h2>
+                <p> Hover the flower to change the atmosphere of the dream.</p>
+                <button id="dreamFlower" class="dreamFlower">
+                    ✿
+                </button>
+            </div>
+
+            <button class="nextScene" id="nextChapter">
+                Enter the next dream
+            </button>
+        </div>
+    </section>
+    <script src="script3.js"></script>
+</body>
+</html>

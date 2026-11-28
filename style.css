@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+    font-family: Times New Roman, serif;
+    background: pink;
+    color: #333;
+    text-align: center;
+}
+
+button{
+    background-color:violet;
+    color: black;
+    font-size: 18px;
+    border: 10px;
+    border-radius: 16px;
+    cursor:pointer;
+    transition:background-color 0.3s ease;
+    padding: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    max-width: 800px;
+}
+
+button:hover{
+    background-color:#dfa2ee
+}
+
+
+
+
+

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expressive Interfaces</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <section class="chapter active" id="chapter1">
+        <h1>London - The Mysterious Dream</h1>
+
+    <div class="parallaxscene" id="london-scene">
+        <div class="layer sky" data-speed="0.2"></div>
+        <div class="layer streetlights" data-speed = "0.35"></div>
+        <div class="layer buildings" data-speed="0.4"></div>
+        <div class="layer foreground" data-speed="0.75"></div>
+
+
+          <div class="fog" id="fog"></div>
+
+        <div class="london">
+            <p>Welcome to London - A Mysterious Dream of Secrets</p>
+
+            <h2>Somewhere Between<br>Reality and Dreams</h2>
+
+            <p>
+                The streets are quiet.
+                The lights are fading.
+                But something is waiting to be discovered.
+            </p>
+
+            <button id="enterLondon">
+                Enter the Mystery
+            </button>
+        </div>
+
+        <button class="hotspot streetlight-one"
+                data-message="Some memories never disappear.">
+            <span class="light"></span>
+        </button>
+
+        <button class="hotspot streetlight-two"
+                data-message="Not everything is as it seems.">
+            <span class="light"></span>
+        </button>
+
+        <button class="window-hotspot"
+                id="window-button"
+                aria-label="Discover the hidden window story">
+            <span class="window-glow"></span>
+        </button>
+
+    </div>
+    </section>
+
+    <section class="chapter" id="chapter2">
+        <section class="discovery">
+        <h2>Look a Little Closer...</h2>
+        <p>
+            Move your cursor through the fog.
+            You might discover something hidden.
+        </p>
+
+        <div id="message-box" class="message-box">
+            <p id="message-text">
+                London has a secret.
+            </p>
+        </div>
+
+        <div id="window-story" class="window-story">
+            <h3>A Story Behind the Window</h3>
+            <p>
+                Someone once stood here,
+                looking out at the same rainy streets.
+                Perhaps they were dreaming too.
+            </p>
+        </div>
+
+        <button id="enterDoorSection">
+            Continue the Journey
+        </button>
+        </section>
+    </section>
+
+    <section class="chapter" id="chapter3">
+        <section class="nextDream">
+
+    <h2>Every Mystery Leads Somewhere...</h2>
+    <p>
+        You have discovered the secrets of London.
+        But another dream is waiting.
+    </p>
+    <div class="mysteryDoor" id="mysteryDoor">
+        <div class="doorContent">
+            <span>?</span>
+            <p>Open the Unknown</p>
+        </div>
+    </div>
+
+    <p id="doorMessage">
+        Do you want to enter?
+    </p>
+
+    <div class="nextDream-box" id="nextDreamBox">
+        <h2>A New Dream Awaits...</h2>
+        <p>
+            You have opened the door.
+            Your next mysterious adventure begins.
+        </p>
+        <button class="nextScene" id="nextChapter">
+            Enter the next dream
+        </button>
+    </div>
+    </section>  
+    </section>
+    <script src="script2.js"></script>
+</body>
+</html>

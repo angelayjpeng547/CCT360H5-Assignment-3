@@ -1,0 +1,368 @@
+.chapter {
+    display: none;
+    min-height: 100vh;
+}
+
+.chapter.active {
+    display: block;
+}
+
+
+
+.parallaxscene {
+    height: 50vh;
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        pink,
+        lightpink,
+        peachpuff
+    );
+}
+
+.layer {
+    position: absolute;
+    inset: -10%;
+
+    background-size: cover;
+    background-position: center;
+
+    pointer-events: none;
+    will-change: transform;
+}
+
+.sky {
+    background-image: url("../images/paris/sky.jpg");
+    z-index: 1;
+}
+
+.streetlights {
+    background-image: url("../images/paris/clouds.png");
+    z-index: 2;
+}
+
+.buildings {
+    background-image: url("../images/paris/eiffel.png");
+    z-index: 3;
+}
+
+.foreground {
+    background-image: url("../images/paris/foreground.png");
+    z-index: 4;
+}
+
+
+/* PARIS INTRODUCTION */
+
+.paris {
+    position: absolute;
+    z-index: 6;
+
+    top: 35%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 85%;
+    max-width: 700px;
+
+    text-align: center;
+
+    animation: parisFade 2s ease;
+}
+
+.paris h2 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: normal;
+}
+
+.paris p {
+    line-height: 1.8;
+}
+
+button {
+    cursor: pointer;
+    font-family: 'Times New Roman', serif;
+}
+
+#enterParis {
+    margin-top: 30px;
+    padding: 15px 30px;
+
+    background: #b65d7d;
+    color: white;
+
+    border: 1px solid #b65d7d;
+    border-radius: 30px;
+
+    transition: 0.5s;
+}
+
+#enterParis:hover {
+    background: #fff0f4;
+    color: #a24d6d;
+    transform: scale(1.05);
+}
+
+
+/* FLOATING HEARTS */
+
+.floatingheart {
+    position: absolute;
+    z-index: 7;
+
+    color: #d46d91;
+    font-size: 35px;
+
+    cursor: pointer;
+
+    animation: floatHeart 4s ease-in-out infinite;
+
+    transition: transform 0.5s ease,
+                color 0.5s ease;
+}
+
+.heartMessage{
+    opacity: 0;
+    transform: transformY(5px);
+    transition: all 0.5s ease;
+}
+
+.heartMessage.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.firstHeart {
+    top: 25%;
+    left: 15%;
+}
+
+.secondHeart {
+    top: 55%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.thirdHeart {
+    top: 20%;
+    right: 25%;
+    animation-delay: 2s;
+}
+
+.floatingheart:hover {
+    color: white;
+    transform: scale(1.5);
+    text-shadow: 0 0 25px #df759c;
+}
+
+@keyframes floatHeart {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+
+}
+
+.parisInteraction {
+    padding: 100px 20px;
+    min-height: 100vh;
+
+    text-align: center;
+
+    background: linear-gradient(
+        #f8e2e8,
+        #e8b9ca
+    );
+}
+
+.parisInteraction h2 {
+    margin-bottom: 20px;
+}
+
+.parisInteraction p {
+    line-height: 1.5;
+}
+
+
+.letterScene{
+    position: relative;
+    min-height: 700px;
+    width: 100%;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden
+}
+
+.letterContainer {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    margin: 30px auto;
+    background: #f21d6b;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+
+.letter {
+    position: absolute;
+
+    width: 85%;
+    height: 85%;
+
+    left: 5%;
+    top: 5%;
+
+    padding: 20px;
+
+    background: #fff8ed;
+    color: #a24d6d;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    transition: transform 1s ease;
+}
+
+.envelope.open {
+    overflow: visible;
+}
+
+.envelope.open .letter {
+    transform: translateY(-110px);
+}
+
+
+/* HEART MESSAGE */
+
+.heartMessage {
+    margin: 20px auto;
+
+    max-width: 450px;
+    min-height: 65px;
+
+    padding: 20px;
+
+    background: white;
+    border-radius: 20px;
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    transition: all 0.5s ease;
+}
+
+.heartMessage.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* DREAM FLOWER */
+
+.flower {
+    padding: 60px 0;
+}
+
+.dreamFlower {
+    font-size: 85px;
+    color: lightpink;
+    cursor: pointer;
+    transition: transform 1s ease, color 1s ease;
+}
+
+.dreamFlower:hover {
+    transform: rotate(180deg) scale(1.5);
+    color: #d46d91;
+}
+
+body{
+    transition: background 1.5s ease;
+}
+
+body.dream-mode {
+    background: linear-gradient(
+        130deg,
+        magenta,
+        pink,
+        lightpink
+    );
+}
+
+.nextScene {
+    margin-top: 20px;
+    padding: 15px 30px;
+
+    background: transparent;
+
+    border: 1px solid magenta;
+    color: #a24d6d;
+
+    transition: 0.5s ease;
+}
+
+.nextScene:hover {
+    background: pink;
+    color: white;
+    box-shadow: 0 0 25px lightpink;
+}
+
+
+#chapter2 {
+    opacity: 0;
+    transform: translateY(60px);
+
+    transition: opacity 1s ease,
+                transform 1s ease;
+}
+
+#chapter2.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .paris {
+        width: 90%;
+    }
+    .floatingheart {
+        font-size: 25px;
+    }
+    .envelope {
+        width: 240px;
+    }
+
+}
+
+@keyframes dreamAtmosphere {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expressive Interfaces</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+    <!-- ROYAL INVITATION -->
+
+    <div id="invitation" class="invitation">
+
+        <div class="invitation-content">
+
+            <p class="small-title">A ROYAL INVITATION</p>
+
+            <h1>Vienna</h1>
+
+            <p>The Elegant Dream</p>
+
+            <div class="gold-line"></div>
+
+            <button id="enterBtn">Open Your Invitation</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CURTAIN ANIMATION -->
+
+    <div id="curtain" class="curtain">
+
+        <div class="curtain-left"></div>
+
+        <div class="curtain-right"></div>
+
+    </div>
+
+
+    <section id="experience" class="experience section">
+        <p>A WORLD OF REFINEMENT</p>
+        <h2>The Royal Experience</h2>
+        <div class="decorative-line"></div>
+        <div class="cards">
+            <div class="experienceCard" data-message="Peace">
+                <span>01</span>
+                <h3>Peace</h3>
+                <p>A world of quiet beauty and graceful moments.</p>
+                <div class="extra-trigger"></div>
+                <div class="extraCard">
+                    Vienna invites you to slow down and embrace
+                    the beauty of timeless surroundings.
+                </div>
+            </div>
+
+
+            <div class="experienceCard" data-message="Sophistication">
+                <span>02</span>
+                <h3>Sophistication</h3>
+                <p>Classical architecture and extraordinary details.</p>
+                <div class="extra-trigger"></div>
+                <div class="extraCard">
+                    Every palace, street and chandelier tells
+                    a story of artistic elegance.
+                </div>
+            </div>
+
+            <div class="experienceCard" data-message="Luxury">
+                <span>03</span>
+                <h3>Luxury</h3>
+                <p>An atmosphere inspired by royal grandeur.</p>
+                <div class="extra-trigger"></div>
+                <div class="extraCard">
+                    Experience a world of golden interiors,
+                    magnificent halls and timeless luxury.
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="discover" class="discover section">
+
+        <p>BEAUTY BEYOND TIME</p>
+        <h2>Discover Vienna</h2>
+        <p class="description">
+            Explore the architecture and beauty
+            of a city that feels like a royal fantasy.
+        </p>
+
+        <div class="photos">
+
+            <img
+                src="https://images.unsplash.com/photo-1594368862964-5d3b4c7e0b7d?w=900"
+                alt="Vienna architecture"
+                class="images"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900"
+                alt="Palace interior"
+                class="images"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=900"
+                alt="European palace"
+                class="images"
+            >
+
+        </div>
+
+        <div id="imageModal" class="modal">
+            <span id="closeModal">&times;</span>
+            <img
+                id="modalImage"
+                alt="Selected Vienna architecture"
+            >
+        </div>
+    </section>
+
+    <section id="dream" class="dream section">
+        <div class="dream-content">
+            <p>AN EXPERIENCE BEYOND IMAGINATION</p>
+            <h2>Enter a Royal Dream</h2>
+            <p>
+                Imagine walking through grand palaces,
+                surrounded by golden chandeliers and
+                extraordinary classical architecture.
+                <br><br>
+                Vienna is more than a destination.
+                It is a feeling of peace, sophistication,
+                luxury and timeless beauty.
+            </p>
+
+            <div class="mood-interaction">
+                <p class="mood-hint">
+                    Move your cursor to discover your Vienna mood
+                </p>
+                <h3 id="moodResult"></h3>
+            </div>
+        </div>
+    </section>
+    <script src="script4.js"></script>
+</body>
+</html>
