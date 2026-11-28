@@ -7,8 +7,6 @@
     display: block;
 }
 
-
-
 .parallaxscene {
     height: 50vh;
     min-height: 600px;
@@ -21,38 +19,6 @@
         peachpuff
     );
 }
-
-.layer {
-    position: absolute;
-    inset: -10%;
-
-    background-size: cover;
-    background-position: center;
-
-    pointer-events: none;
-    will-change: transform;
-}
-
-.sky {
-    background-image: url("../images/paris/sky.jpg");
-    z-index: 1;
-}
-
-.streetlights {
-    background-image: url("../images/paris/clouds.png");
-    z-index: 2;
-}
-
-.buildings {
-    background-image: url("../images/paris/eiffel.png");
-    z-index: 3;
-}
-
-.foreground {
-    background-image: url("../images/paris/foreground.png");
-    z-index: 4;
-}
-
 
 /* PARIS INTRODUCTION */
 
