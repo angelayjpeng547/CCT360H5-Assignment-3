@@ -166,6 +166,24 @@ button:hover {
     pointer-events: none;
 }
 
+.nextScene {
+    margin-top: 20px;
+    padding: 15px 30px;
+
+    background: transparent;
+
+    border: 1px solid magenta;
+    color: #a24d6d;
+
+    transition: 0.5s ease;
+}
+
+.nextScene:hover {
+    background: pink;
+    color: white;
+    box-shadow: 0 0 25px lightpink;
+}
+
 @keyframes ripple-effect {
     from {
         width: 20px;

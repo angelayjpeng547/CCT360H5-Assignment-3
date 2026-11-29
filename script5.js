@@ -35,3 +35,8 @@ canal.addEventListener("click", (event) => {
     }, 1000);
 
 });
+
+const nextChapter = document.getElementById("nextChapter");
+nextChapter.addEventListener("click", () => {
+    window.location.href = "index4.html";
+});
