@@ -2,6 +2,7 @@ body {
     font-family: 'Times New Roman', Times, serif, serif;
     background-color: darkslateblue;
     color: white;
+    background: url(images/venice.jpeg)
 }
 
 h1 {

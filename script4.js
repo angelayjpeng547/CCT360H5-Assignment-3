@@ -1,12 +1,30 @@
-const enterBtn = document.getElementById("enterBtn");
 const invitation = document.getElementById("invitation");
 const curtain = document.getElementById("curtain");
 
-enterBtn.addEventListener("click", function() {
-    invitation.classList.add("closed");
-    setTimeout(function() {
-        curtain.classList.add("open");
-    }, 1000);
+let invitationOpened = false;
+invitation.addEventListener("mousemove", function(event) {
+
+    if (invitationOpened) return;
+
+    const rect = invitation.getBoundingClientRect();
+
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const distance = Math.sqrt(
+        Math.pow(mouseX - centerX, 2) +
+        Math.pow(mouseY - centerY, 2)
+    );
+
+    if (distance < 180) {
+        invitationOpened = true;
+        invitation.classList.add("closed");
+        setTimeout(function() {
+            curtain.classList.add("open");
+        }, 1000);
+    }
 });
 
 const cards = document.querySelectorAll(".experienceCard");
@@ -73,14 +91,31 @@ modal.addEventListener("click", function(event) {
     }
 });
 
+const discoverImages = document.querySelectorAll("#discover .images");
+const imageObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            imageObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+discoverImages.forEach(function(image, index) {
+    image.style.transitionDelay = `${index * 0.5}s`;
+    imageObserver.observe(image);
+});
+
 const moodInteraction = document.querySelector(".mood-interaction");
 const moodResult = document.getElementById("moodResult");
 const moods = [
-    "You belong in a world of peace. ✨",
-    "Elegance is your natural language. ♛",
-    "Your dream is written in gold. ✨",
-    "Your soul belongs in a royal palace. 👑",
-    "Luxury and sophistication define your spirit. ✨"
+    "Walking through Vienna's historic centre immerses you in centuries of royal opulence",
+    "Vienna's elegance is savored over silver trays, porcelain cups and plush velvet seatings in historic salons.",
+    "Your Austrian dream is a world of classical music.",
+    "Your passion belongs to the historical homes of Mozart, Beethoven and Strauss.",
+    "Polished atmosphere invites you to dress up and appreciate fine details."
 ];
 
 let currentMood = -1;

@@ -23,10 +23,13 @@
     margin: 15px;
 }
 
-.small-title {
-    letter-spacing: 5px;
-    font-size: 13px;
-    color: #a17b3e;
+.invitationHint{
+    margin-top: 30px;
+    color: black;
+    letter-spacing:5px;
+    font-size: 16px;
+    cursor: default;
+    animation: fadeUp 1.5s infinite alternate;
 }
 
 .gold-line {
@@ -113,7 +116,7 @@
     align-items: center;
     justify-content: center;
 
-    transition: 0.6s ease;
+    transition: 0.5s ease;
     cursor: pointer;
 }
 
@@ -158,20 +161,23 @@
 
 .images {
     width: 100%;
-    height: 310px;
+    height: 300px;
     object-fit: cover;
     cursor: pointer;
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
     transform-style: preserve-3d;
+    opacity: 0;
+    transform: translateY(50px);
 }
 
-.images:hover {
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+.images.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
+.images.hover{
+    box-shadow: 0 15px 30px gray;
+}
 
 .modal{
     display: none;
@@ -297,5 +303,17 @@
 @media (hover: none) {
     .images:hover {
         box-shadow: none;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0.4;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

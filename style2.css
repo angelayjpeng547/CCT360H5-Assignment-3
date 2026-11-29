@@ -1,3 +1,7 @@
+body{
+    background: url(images/paris.jpeg);
+}
+
 .chapter {
     display: none;
     min-height: 100vh;
