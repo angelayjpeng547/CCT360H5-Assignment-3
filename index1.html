@@ -10,16 +10,8 @@
 
 <body>
     <section class="chapter active" id="chapter1">
-        <h1>London - The Mysterious Dream</h1>
 
     <div class="parallaxscene" id="london-scene">
-        <div class="layer sky" data-speed="0.2"></div>
-        <div class="layer streetlights" data-speed = "0.35"></div>
-        <div class="layer buildings" data-speed="0.4"></div>
-        <div class="layer foreground" data-speed="0.75"></div>
-
-
-          <div class="fog" id="fog"></div>
 
         <div class="london">
             <p>Welcome to London - A Mysterious Dream of Secrets</p>
@@ -30,39 +22,16 @@
                 The streets are quiet.
                 The lights are fading.
                 But something is waiting to be discovered.
+                Enter the mysterious dream by scrolling down to start your interactions with revealing the hidden image secret and opening the door
             </p>
-
-            <button id="enterLondon">
-                Enter the Mystery
-            </button>
         </div>
 
-        <button class="hotspot streetlight-one"
-                data-message="Some memories never disappear.">
-            <span class="light"></span>
-        </button>
-
-        <button class="hotspot streetlight-two"
-                data-message="Not everything is as it seems.">
-            <span class="light"></span>
-        </button>
-
-        <button class="window-hotspot"
-                id="window-button"
-                aria-label="Discover the hidden window story">
-            <span class="window-glow"></span>
-        </button>
-
     </div>
-    </section>
 
-    <section class="chapter" id="chapter2">
-        <section class="discovery">
+    <section class="discovery">
         <h2>Look a Little Closer...</h2>
-        <p>
-            Move your cursor through the fog.
-            You might discover something hidden.
-        </p>
+
+        <p>Some London secrets remain hidden until you look beyond what you can see in this mysterious dream.</p>
 
         <div id="message-box" class="message-box">
             <p id="message-text">
@@ -70,22 +39,21 @@
             </p>
         </div>
 
-        <div id="window-story" class="window-story">
-            <h3>A Story Behind the Window</h3>
-            <p>
-                Someone once stood here,
-                looking out at the same rainy streets.
-                Perhaps they were dreaming too.
-            </p>
+        <p class="scroll-hint">Scroll down slowly to uncover the truth</p>
+        <div id="images">
+            <img
+                src="images/stbrideschurch.jpeg"
+                alt="A hidden London secret"
+                class="images"
+            >
+            <p>The answer is St Brides Church on Fleet Street in London UK.</p>
         </div>
 
-        <button id="enterDoorSection">
-            Continue the Journey
-        </button>
-        </section>
+        <button id="enterDoorSection">Continue the Journey</button>
     </section>
+</section>
 
-    <section class="chapter" id="chapter3">
+    <section class="chapter" id="chapter2">
         <section class="nextDream">
 
     <h2>Every Mystery Leads Somewhere...</h2>

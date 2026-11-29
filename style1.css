@@ -9,12 +9,6 @@
     animation: chapterFade 1s ease;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-}
-
 body {
     background: black;
 }
@@ -24,7 +18,7 @@ body {
     height: 100vh;
     min-height: 650px;
     overflow: hidden;
-    background: black;
+    background: url(images/london.jpeg);
 }
 
 .london {
@@ -67,93 +61,25 @@ body {
     box-shadow: 0 0 25px #d4e8fd;
 }
 
-.layer {
-    position: absolute;
-    inset: -10%;
-    background-position: center;
-    background-size: cover;
-    pointer-events: none;
-    will-change: transform;
+.images {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transform: translateY(50px);
 }
 
-.sky {
-    background-image: url("images/sky.jpg");
-    z-index: 1;
+.images.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.buildings {
-    background-image: url("images/buildings.png");
-    z-index: 2;
+.images.hover{
+    box-shadow: 0 15px 30px gray;
 }
-
-.foreground {
-    background-image: url("images/foreground.png");
-    z-index: 3;
-}
-
-.streetlights {
-    z-index: 4;
-    background:
-        radial-gradient(
-            ellipse at 20% 70%,
-            rgba(255, 208, 125, 0.16),
-            transparent 12%
-        ),
-        radial-gradient(
-            ellipse at 80% 65%,
-            rgba(255, 208, 125, 0.12),
-            transparent 15%
-        );
-}
-
-
-.fog {
-    position: absolute;
-    inset: -20%;
-    z-index: 5;
-
-
-    background:
-        radial-gradient(
-            ellipse at 30% 50%,
-            rgba(190, 205, 215, 0.28),
-            transparent 50%
-        ),
-        radial-gradient(
-            ellipse at 75% 60%,
-            rgba(180, 195, 210, 0.3),
-            transparent 45%
-        ),
-        linear-gradient(
-            90deg,
-            rgba(190, 205, 220, 0.18),
-            transparent,
-            rgba(190, 205, 220, 0.2)
-        );
-
-    filter: blur(25px);
-
-    animation: fogMovement 18s ease-in-out infinite alternate;
-
-    /* Cursor reveals the scene underneath */
-    mask-image: radial-gradient(
-        circle 110px at var(--mouse-x) var(--mouse-y),
-        transparent 0%,
-        rgba(0, 0, 0, 0.2) 60%,
-        black 100%
-    );
-}
-
-@keyframes fogMovement {
-    from {
-        transform: translateX(-5%);
-    }
-
-    to {
-        transform: translateX(5%);
-    }
-}
-/* SCENE TEXT */
 
 .scene-text {
     position: absolute;
@@ -208,40 +134,6 @@ body {
     box-shadow: 0 0 25px #a8b8c9;
 }
 
-.hotspot {
-    position: absolute;
-    z-index: 9;
-
-    width: 35px;
-    height: 100px;
-
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.streetlight-one {
-    top: 55%;
-    left: 18%;
-}
-
-.streetlight-two {
-    top: 60%;
-    right: 17%;
-}
-
-.light {
-    display: block;
-    width: 13px;
-    height: 13px;
-
-    background: #ffd58b;
-    border-radius: 50%;
-
-    box-shadow: 0 0 25px 12px rgba(255, 213, 139, 0.5);
-
-    animation: flicker 3s infinite alternate;
-}
 
 @keyframes flicker {
     from {
@@ -253,45 +145,11 @@ body {
     }
 }
 
-
-.window-hotspot {
-    position: absolute;
-    z-index: 9;
-
-    width: 45px;
-    height: 65px;
-
-    left: 70%;
-    top: 35%;
-
-    border: 2px solid #8b9eae;
-    background: rgba(255, 209, 135, 0.25);
-
-    cursor: pointer;
-}
-
-.window-glow {
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    background: #ffc86e;
-    opacity: 0.4;
-
-    transition: 0.5s;
-}
-
-.window-hotspot:hover .window-glow {
-    opacity: 1;
-    box-shadow: 0 0 35px #ffc86e;
-}
-
-
-
 .discovery {
     text-align: center;
     padding: 100px 20px;
     background: #202e3c;
+    min-height: 100vh;
 }
 
 .discovery h2 {
@@ -317,19 +175,6 @@ body {
 
 .message-box.show {
     opacity: 1;
-}
-
-.window-story {
-    display: none;
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 35px;
-    background: #314355;
-    animation: fadeIn 1s ease;
-}
-
-.window-story.show {
-    display: block;
 }
 
 .nextDream {
@@ -386,9 +231,9 @@ body {
 
     background: linear-gradient(
         90deg,
-        #293e51,
-        #526477,
-        #263748
+        darkblue,
+        gray,
+        darkgray
     );
 
     border: 5px solid #8193a4;
@@ -436,8 +281,6 @@ body {
 }
 
 
-/* MOBILE */
-
 @media (max-width: 600px) {
 
     .scene-text {
@@ -466,7 +309,7 @@ body {
 .dream-header {
     padding: 25px;
     text-align: center;
-    background: #f6d5e0;
+    background: lightpink;
     letter-spacing: 3px;
 }
 
@@ -489,20 +332,20 @@ body {
     }
 }
 
-/* Continue buttons */
-
 #enterDoorSection {
     margin-top: 35px;
     padding: 15px 30px;
     background: transparent;
     color: white;
-    border: 1px solid #a8b8c9;
+    border: 1px solid lightsteelblue;
     cursor: pointer;
-    transition: 0.4s ease;
+    transition: 0.5s ease;
 }
 
 #enterDoorSection:hover {
-    background: #dce5ed;
-    color: #182635;
+    background: lightgray;
+    color: black;
     box-shadow: 0 0 25px lightblue;
+    transform: scale(1.05);
 }
+

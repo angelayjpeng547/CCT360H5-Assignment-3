@@ -245,9 +245,6 @@ button {
     transform: translateY(0);
 }
 
-
-/* DREAM FLOWER */
-
 .flower {
     padding: 60px 0;
 }
@@ -275,6 +272,26 @@ body.dream-mode {
         pink,
         lightpink
     );
+}
+
+.images {
+    width: 50%;
+    height: 300px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.images.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.images.hover{
+    box-shadow: 0 15px 30px gray;
 }
 
 .nextScene {

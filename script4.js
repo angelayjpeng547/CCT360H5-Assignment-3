@@ -129,7 +129,7 @@ moodInteraction.addEventListener("mouseenter", function() {
 });
 
 const nextChapter = document.getElementById("nextChapter");
-nextChapter.addEventListener("click", () => {
+nextChapter.addEventListener("mouseenter", () => {
     window.location.href = "index4.html";
 });
 

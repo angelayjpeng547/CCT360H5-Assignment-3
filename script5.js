@@ -37,6 +37,6 @@ canal.addEventListener("click", (event) => {
 });
 
 const nextChapter = document.getElementById("nextChapter");
-nextChapter.addEventListener("click", () => {
+nextChapter.addEventListener("mouseenter", () => {
     window.location.href = "index5.html";
 });

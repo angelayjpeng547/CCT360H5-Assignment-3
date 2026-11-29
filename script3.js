@@ -92,7 +92,21 @@ function showChapter(chapterId) {
 
 }
 
+const mysteryImage = document.querySelector(".images");
+const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            mysteryImage.classList.add("show");
+            imageObserver.unobserve(mysteryImage);
+        }
+    });
+}, {
+    threshold: 0.5
+});
+
+imageObserver.observe(mysteryImage);
+
 const nextChapter = document.getElementById("nextChapter");
-nextChapter.addEventListener("click", () => {
+nextChapter.addEventListener("mouseenter", () => {
     window.location.href = "index3.html";
 });

@@ -4,7 +4,6 @@ const layers = document.querySelectorAll(".layer");
 let mouseX = 0;
 let mouseY = 0;
 
-
 function updateParallax() {
     const scrollPosition = window.scrollY;
     layers.forEach(layer => {
@@ -21,24 +20,6 @@ window.addEventListener("scroll", updateParallax, {
     passive: true
 });
 
-
-const enterButton = document.getElementById("enterLondon");
-enterButton.addEventListener("click", () => {
-    document.querySelector(".discovery").scrollIntoView({
-        behavior: "smooth"
-    });
-});
-
-const streetlights = document.querySelectorAll(".hotspot");
-const messageBox = document.getElementById("message-box");
-const messageText = document.getElementById("message-text");
-streetlights.forEach(light => {
-    light.addEventListener("click", () => {
-        const message = light.dataset.message;
-        messageText.textContent = message;
-        messageBox.classList.add("show");
-    });
-});
 
 scene.addEventListener("mousemove", (event) => {
     const rect = scene.getBoundingClientRect();
@@ -59,41 +40,40 @@ scene.addEventListener("mousemove", (event) => {
 });
 
 
-const windowButton = document.getElementById("window-button");
-const windowStory = document.getElementById("window-story");
-windowButton.addEventListener("click", () => {
-    windowStory.classList.toggle("show");
-    if (windowStory.classList.contains("show")) {
-        windowStory.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-    }
-});
 
 const chapters = document.querySelectorAll(".chapter");
+
 function showChapter(chapterId) {
     chapters.forEach(chapter => {
         chapter.classList.remove("active");
     });
-    document.getElementById(chapterId).classList.add("active");
+
+    const selectedChapter = document.getElementById(chapterId);
+    selectedChapter.classList.add("active");
     window.scrollTo({
         top: 0,
         behavior: "instant"
     });
 }
 
-enterButton.addEventListener("click", () => {
-    showChapter("chapter2");
+const mysteryImage = document.querySelector(".images");
+const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            mysteryImage.classList.add("show");
+            imageObserver.unobserve(mysteryImage);
+        }
+    });
+}, {
+    threshold: 0.5
 });
 
+imageObserver.observe(mysteryImage);
 
 const continueButton = document.getElementById("enterDoorSection");
-continueButton.addEventListener("click", () => {
-    showChapter("chapter3");
+continueButton.addEventListener("mouseenter", () => {
+    showChapter("chapter2");
 });
-
-
 
 const door = document.getElementById("mysteryDoor");
 const doorMessage = document.getElementById("doorMessage");
@@ -112,6 +92,6 @@ door.addEventListener("click", () => {
 });
 
 const nextChapter = document.getElementById("nextChapter");
-nextChapter.addEventListener("click", () => {
+nextChapter.addEventListener("mouseenter", () => {
     window.location.href = "index2.html";
 });
