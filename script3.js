@@ -7,6 +7,7 @@ let mouseY = 0;
 const parallaxScenes = document.querySelectorAll(".parallaxscene");
 
 parallaxScenes.forEach(scene => {
+    const elements = scene.querySelectorAll("[data-speed], [data-parallax]");
     let mouseX = 0;
     let mouseY = 0;
 

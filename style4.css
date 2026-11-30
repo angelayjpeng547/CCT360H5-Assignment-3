@@ -148,6 +148,7 @@ button:hover {
     overflow: hidden;
     cursor: pointer;
 }
+/* Think about how to make these colours hot. Remove it out of the rectangular box.*/
 
 .ripple {
     position: absolute;
