@@ -111,11 +111,10 @@ discoverImages.forEach(function(image, index) {
 const moodInteraction = document.querySelector(".mood-interaction");
 const moodResult = document.getElementById("moodResult");
 const moods = [
-    "Walking through Vienna's historic centre immerses you in centuries of royal opulence",
-    "Vienna's elegance is savored over silver trays, porcelain cups and plush velvet seatings in historic salons.",
-    "Your Austrian dream is a world of classical music.",
-    "Your passion belongs to the historical homes of Mozart, Beethoven and Strauss.",
-    "Polished atmosphere invites you to dress up and appreciate fine details."
+    "Grandeur: Imagine arriving at Vienna and discovering its magnificent imperial streets.",
+    "Elegance: Step inside a palace and experience the beauty of royal interiors.",
+    "Sophstication: Discover Vienna as a city where architecture, art and history create timeless. beauty.",
+    "Harmony: Imagine classical music filling the grand halls of Vienna.",
 ];
 
 let currentMood = -1;
