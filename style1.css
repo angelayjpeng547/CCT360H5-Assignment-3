@@ -10,7 +10,7 @@
 }
 
 body {
-    background: black;
+    background: white;
 }
 
 .parallaxscene{
@@ -19,6 +19,10 @@ body {
     min-height: 650px;
     overflow: hidden;
     background: url(images/london.jpeg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
 .london {

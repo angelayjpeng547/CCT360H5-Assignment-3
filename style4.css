@@ -2,7 +2,11 @@ body {
     font-family: 'Times New Roman', Times, serif, serif;
     background-color: darkslateblue;
     color: white;
-    background: url(images/venice.jpeg)
+    background: url(images/venice.jpeg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
 h1 {
@@ -24,6 +28,19 @@ h1 {
         #f8b195
     );
     background-attachment: fixed;
+}
+
+.icecreamDream{
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #355c7d,
+        #f67280,
+        #f8b195
+    );
 }
 
 
@@ -99,7 +116,7 @@ button:hover {
     margin: 20px auto;
     padding: 20px;
     max-width: 600px;
-    height: 100px;
+    height: 120px;
     background: lightpink;
     color: black;
     border-radius: 15px;
@@ -133,28 +150,30 @@ button:hover {
 
 .canal {
     position: relative;
-    width: 100%;
-    max-width: 800px;
+    width: 95%;
+    max-width: 1200px;
     height: 300px;
     margin: 30px auto;
 
     background: linear-gradient(
         to bottom,
-        lightblue,
-        darkslateblue
+        peachpuff,
+        coral,
+        mistyrose,
+        plum
     );
 
-    border-radius: 15px;
+    border-radius: 0;
     overflow: hidden;
     cursor: pointer;
 }
-/* Think about how to make these colours hot. Remove it out of the rectangular box.*/
+
 
 .ripple {
     position: absolute;
     width: 25px;
     height: 25px;
-    border: 1px solid white;
+    border: 2px solid gold;
     border-radius: 50%;
     transform: translate(-50%, -50%);
     animation: ripple-effect 1s ease-out;
@@ -191,6 +210,102 @@ button:hover {
         height: 150px;
         opacity: 0;
     }
+}
+
+.icecream-intro {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.icecream-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+
+    margin: 50px auto;
+    max-width: 1000px;
+}
+
+.icecream {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.scoop {
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    box-shadow:
+        inset -12px -12px 20px rgba(0,0,0,0.12),
+        0 8px 20px rgba(0,0,0,0.2);
+
+    transition: 0.4s ease;
+}
+
+
+.strawberry {
+    background: #ff6b81;
+}
+
+.chocolate {
+    background: #8b4513;
+}
+
+.vanilla {
+    background:#f3e5ab;
+}
+
+.cookie-and-cream {
+    background: #eee0b1;
+}
+
+.matcha {
+    background: #a8d5ba;
+}
+
+
+.icecream:hover .scoop {
+    transform: translateY(-15px) scale(1.15) rotate(8deg);
+    box-shadow: 0 15px 30px lightpink;
+}
+
+.icecream span {
+    color: #ffd6a5;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.icecream:hover span {
+    color: #ff9a9e;
+}
+
+
+.icecream.selected .scoop {
+    transform: scale(1.2);
+    outline: 3px solid #ffd166;
+    outline-offset: 6px;
+}
+
+#flavourMessage {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+
+    background: rgba(255, 182, 150, 0.15);
+    border-radius: 15px;
+
+    color: #ffd6a5;
+    font-size: 18px;
+    transition: 0.4s ease;
 }
 
 

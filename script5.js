@@ -36,6 +36,34 @@ canal.addEventListener("click", (event) => {
 
 });
 
+const iceCreams = document.querySelectorAll(".icecream");
+const flavourMessage = document.getElementById("flavourMessage");
+iceCreams.forEach(icecream => {
+    icecream.addEventListener("mouseenter", () => {
+        const flavour = icecream.dataset.flavour;
+        const description = icecream.dataset.description;
+
+        flavourMessage.textContent =
+            `${flavour}: ${description}`;
+    });
+
+    icecream.addEventListener("click", () => {
+        iceCreams.forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        icecream.classList.add("selected");
+
+        const flavour = icecream.dataset.flavour;
+        const description = icecream.dataset.description;
+
+        flavourMessage.textContent =
+            `You chose ${flavour}! ${description}`;
+
+    });
+
+});
+
 const nextChapter = document.getElementById("nextChapter");
 nextChapter.addEventListener("mouseenter", () => {
     window.location.href = "index5.html";
