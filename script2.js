@@ -81,8 +81,7 @@ const nextDreamBox = document.getElementById("nextDreamBox");
 door.addEventListener("click", () => {
     door.classList.toggle("open");
     if (door.classList.contains("open")) {
-        doorMessage.textContent =
-            "A new dream is waiting on the other side...";
+        doorMessage.textContent = "A new dream is waiting on the other side...";
         nextDreamBox.classList.add("show");
     } else {
         doorMessage.textContent =
