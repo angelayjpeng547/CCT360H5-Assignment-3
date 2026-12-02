@@ -13,6 +13,10 @@ body {
     background: white;
 }
 
+h2, h3, p{
+    color: white;
+}
+
 .parallaxscene{
     position: relative;
     height: 100vh;
@@ -134,7 +138,7 @@ body {
 
 .scene-text button:hover {
     background: #dce5ed;
-    color: #182635;
+    color: black;
     box-shadow: 0 0 25px #a8b8c9;
 }
 
